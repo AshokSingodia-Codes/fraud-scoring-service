@@ -134,6 +134,18 @@ app.add_middleware(
 )
 
 
+@app.get("/", tags=["Health"])
+def root():
+    """Root endpoint providing service status and documentation links."""
+    return {
+        "service": "Real-Time Fraud Scoring Service",
+        "status": "ok",
+        "docs": "/docs",
+        "health": "/health",
+        "ready": "/ready",
+    }
+
+
 @app.get("/health", tags=["Health"])
 @app.get("/healthz", tags=["Health"])
 def health_check():

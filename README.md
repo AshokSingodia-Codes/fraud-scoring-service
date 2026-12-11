@@ -17,10 +17,10 @@ An enterprise-grade, real-time fraud scoring platform and decision engine built 
 | Component | Platform | Live URL & Endpoints | Status |
 | :--- | :--- | :--- | :--- |
 | **Frontend Web Application** | Vercel | [https://fraud-scoring-service.vercel.app](https://fraud-scoring-service.vercel.app) | [![Vercel](https://img.shields.io/badge/Vercel-Live%20Production-success?logo=vercel)](https://fraud-scoring-service.vercel.app) |
-| **Backend Scoring API** | Render | [https://fraud-scoring-api.onrender.com](https://fraud-scoring-api.onrender.com) | [![Render](https://img.shields.io/badge/Render-Live%20API-success?logo=render)](https://fraud-scoring-api.onrender.com) |
-| **Interactive API Documentation** | Swagger UI | [https://fraud-scoring-api.onrender.com/docs](https://fraud-scoring-api.onrender.com/docs) | [![Docs](https://img.shields.io/badge/Swagger-OpenAPI%203.0-blue?logo=swagger)](https://fraud-scoring-api.onrender.com/docs) |
-| **Service Health Check** | Render | [https://fraud-scoring-api.onrender.com/health](https://fraud-scoring-api.onrender.com/health) | `{"status": "ok"}` |
-| **Prometheus Telemetry** | Render | [https://fraud-scoring-api.onrender.com/metrics](https://fraud-scoring-api.onrender.com/metrics) | Real-time PSI & Latency |
+| **Backend Scoring API** | Render | [https://fraud-scoring-service.onrender.com](https://fraud-scoring-service.onrender.com) | [![Render](https://img.shields.io/badge/Render-Live%20API-success?logo=render)](https://fraud-scoring-service.onrender.com) |
+| **Interactive API Documentation** | Swagger UI | [https://fraud-scoring-service.onrender.com/docs](https://fraud-scoring-service.onrender.com/docs) | [![Docs](https://img.shields.io/badge/Swagger-OpenAPI%203.0-blue?logo=swagger)](https://fraud-scoring-service.onrender.com/docs) |
+| **Service Health Check** | Render | [https://fraud-scoring-service.onrender.com/health](https://fraud-scoring-service.onrender.com/health) | `{"status": "ok"}` |
+| **Prometheus Telemetry** | Render | [https://fraud-scoring-service.onrender.com/metrics](https://fraud-scoring-service.onrender.com/metrics) | Real-time PSI & Latency |
 | **Project Evaluation & Resume Guide** | Documentation | [reports/EVALUATION_AND_RESUME_GUIDE.md](reports/EVALUATION_AND_RESUME_GUIDE.md) | Verified Benchmarks & Highlights |
 
 ---
@@ -186,9 +186,9 @@ flowchart LR
    - `DATABASE_URL`: Your PostgreSQL connection string (e.g. from Render Postgres or [Neon](https://neon.tech/): `postgresql+psycopg://user:password@host/dbname`). If omitted, the service automatically uses local SQLite storage.
    - `REDIS_URL`: *(Optional)* Redis URL (e.g. from [Upstash](https://upstash.com/)). If omitted, in-memory rate limiting and velocity storage activate automatically.
 5. Click **Create Web Service**.
-6. Once deployed, note your backend URL: e.g. `https://fraud-scoring-api.onrender.com`. Test it by opening:
+6. Once deployed, note your backend URL: e.g. `https://fraud-scoring-service.onrender.com`. Test it by opening:
    ```bash
-   curl https://fraud-scoring-api.onrender.com/health
+   curl https://fraud-scoring-service.onrender.com/health
    # Returns: {"status": "ok"}
    ```
 
@@ -202,7 +202,7 @@ flowchart LR
    - **Build Command:** `npm run build`
    - **Output Directory:** `dist`
 4. Add Environment Variables in Vercel:
-   - `VITE_API_URL`: Your live Render backend URL from Step 1 (e.g. `https://fraud-scoring-api.onrender.com`).
+   - `VITE_API_URL`: Your live Render backend URL from Step 1 (e.g. `https://fraud-scoring-service.onrender.com`).
 5. Click **Deploy**.
 6. Vercel will build the React application and deploy it to a URL like `https://fraud-scoring-service.vercel.app`.
 
@@ -237,7 +237,7 @@ All endpoints are open access for friction-free transaction inspection (no API k
 ### 3. Scoring Endpoints
 - `POST /v1/score?explain=true`: Real-time transaction scoring with SHAP feature explanations.
   ```bash
-  curl -X POST "https://fraud-scoring-api.onrender.com/v1/score?explain=true" \
+  curl -X POST "https://fraud-scoring-service.onrender.com/v1/score?explain=true" \
     -H "Content-Type: application/json" \
     -d '{
       "transaction_id": "tx_prod_001",

@@ -58,6 +58,9 @@ def init_db() -> None:
                 if "notes" not in col_names:
                     conn.exec_driver_sql("ALTER TABLE prediction_logs ADD COLUMN notes VARCHAR;")
                     conn.commit()
+            elif engine.dialect.name == "postgresql":
+                conn.exec_driver_sql("ALTER TABLE prediction_logs ADD COLUMN IF NOT EXISTS notes VARCHAR;")
+                conn.commit()
     except Exception as e:
         logger.warning("Optional schema migration note: %s", e)
 
